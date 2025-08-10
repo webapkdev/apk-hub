@@ -1,69 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>APK Store - Home</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Store</title>
 
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4CAF50">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <!-- Theme & PWA meta -->
+  <meta name="theme-color" content="#2196f3" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
 
+  <!-- iOS support -->
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="APK Store" />
 
-
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">🌈 APK Store</div>
-
-  <div class="search">
-    <input id="searchInput" placeholder="Search apps..." />
-  </div>
-
-  <div class="controls">
-    <a class="btn" href="profile.html" id="profileLink">Profile</a>
-    <div class="dropdown-wrap">
-      <button id="settingsBtn" class="btn">⚙ Settings</button>
-      <div id="settingsMenu" class="dropdown">
-        <button id="devConsoleBtn" class="dropdown-item">Developer Console</button>
-        <button id="adminConsoleBtn" class="dropdown-item">Admin Console</button>
-        <hr>
-        <button id="logoutBtn" class="dropdown-item">Logout</button>
-      </div>
+  <!-- Header -->
+  <header>
+    <h1>APK Store</h1>
+    <button id="settingsBtn">⚙️</button>
+    <div id="settingsMenu" style="display: none;">
+      <a id="profileLink" href="profile.html">Profile</a>
+      <button id="devConsoleBtn">Developer Console</button>
+      <button id="adminConsoleBtn">Admin Console</button>
+      <button id="logoutBtn">Logout</button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="container">
+  <!-- Search -->
+  <input type="text" id="searchInput" placeholder="Search apps..." />
+
+  <!-- App grid -->
+  <div id="noApps" style="display: none;">No apps found.</div>
   <div id="appGrid" class="grid"></div>
-  <div id="noApps" class="msg" style="display:none">No apps available yet.</div>
-</main>
 
-<script src="script.js"></script>
+  <!-- Scripts -->
+  <script src="/script.js"></script>
 
-<script>
-    // Register Service Worker
-    if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("sw.js")
-            .then(() => console.log("Service Worker registered"));
-    }
-
-    // Install button handling
+  <!-- Optional: Prompt install manually -->
+  <script>
     let deferredPrompt;
-    window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        const installBtn = document.createElement("button");
-        installBtn.textContent = "Install App";
-        document.body.appendChild(installBtn);
-        installBtn.addEventListener("click", () => {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.finally(() => deferredPrompt = null);
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const installBtn = document.createElement('button');
+      installBtn.textContent = 'Install App';
+      installBtn.style.position = 'fixed';
+      installBtn.style.bottom = '20px';
+      installBtn.style.right = '20px';
+      installBtn.style.padding = '10px 15px';
+      installBtn.style.background = '#2196f3';
+      installBtn.style.color = '#fff';
+      installBtn.style.border = 'none';
+      installBtn.style.borderRadius = '5px';
+      installBtn.style.cursor = 'pointer';
+      document.body.appendChild(installBtn);
+
+      installBtn.addEventListener('click', () => {
+        installBtn.remove();
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          deferredPrompt = null;
         });
+      });
     });
-</script>
-
-
+  </script>
 </body>
 </html>

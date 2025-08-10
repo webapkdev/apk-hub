@@ -31,7 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const userRaw = localStorage.getItem("apk_user");
   let currentUser = null;
   if (userRaw) {
-    currentUser = JSON.parse(userRaw);
+    try {
+      currentUser = JSON.parse(userRaw);
+    } catch (err) {
+      console.error("Error parsing user data:", err);
+    }
   }
 
   // Developer Console
@@ -75,6 +79,7 @@ let APPS = [];
 async function loadApps() {
   try {
     const res = await fetch("/apps");
+    if (!res.ok) throw new Error("Failed to fetch apps");
     APPS = await res.json();
     renderApps(APPS);
   } catch (err) {
@@ -99,7 +104,7 @@ function renderApps(list) {
     const el = document.createElement("div");
     el.className = "card";
     el.innerHTML = `
-      <img src="${a.icon}" alt="${escapeHtml(a.appName)}">
+      <img src="${a.icon}" alt="${escapeHtml(a.appName)}" />
       <h3>${escapeHtml(a.appName)}</h3>
       <p>${escapeHtml(a.description)}</p>
       <a class="btn" href="${a.apk}" download>Download</a>
@@ -127,14 +132,15 @@ function escapeHtml(s) {
 }
 
 // ------------------- SERVICE WORKER REGISTRATION -------------------
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/sw.js")
       .then((registration) => {
-        console.log('✅ Service Worker registered with scope:', registration.scope);
+        console.log("✅ Service Worker registered with scope:", registration.scope);
       })
       .catch((error) => {
-        console.error('❌ Service Worker registration failed:', error);
+        console.error("❌ Service Worker registration failed:", error);
       });
   });
 }
