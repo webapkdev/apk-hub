@@ -4,7 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Login - APK Store</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/style.css">
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2196f3">
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').then(()=> console.log('SW registered (login)')).catch(()=>{});
+}
+</script>
 </head>
 <body>
 <main style="max-width:420px;margin:90px auto;padding:120px;background:rgba(255,255,255,0.03);border-radius:8px">

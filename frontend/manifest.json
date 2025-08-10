@@ -1,7 +1,9 @@
 {
   "name": "APK Store",
   "short_name": "APK Store",
+  "description": "A Progressive Web App store for APK downloads",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
